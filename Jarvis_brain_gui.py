@@ -1,3 +1,9 @@
+import os
+import PyQt5
+
+_QT_PLUGIN_DIR = os.path.join(os.path.dirname(PyQt5.__file__), "Qt5", "plugins")
+os.environ["QT_PLUGIN_PATH"] = _QT_PLUGIN_DIR
+
 from jarvisgui import Ui_MainWindow
 from PyQt5 import QtWidgets, QtCore, QtGui
 from PyQt5.QtCore import QTimer, QTime, QDate, Qt
@@ -10,6 +16,11 @@ import main
 import sys
 import datetime
 
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+def gui_image(name):
+    return os.path.join(BASE_DIR, "gui_images", name)
+
 class MainThread(QThread):
 
 
@@ -17,6 +28,8 @@ class MainThread(QThread):
         super(MainThread,self).__init__()
 
     def run(self):
+        import pythoncom
+        pythoncom.CoInitialize()
         main.executer()
 StartExe = MainThread()
 
@@ -27,23 +40,27 @@ class Gui_start(QMainWindow):
 
         self.gui = Ui_MainWindow()
         self.gui.setupUi(self)
+        self.start_gifs()
 
         self.gui.triggerjarvis.clicked.connect(self.startTask)
         self.gui.shutengine.clicked.connect(self.close)
 
-    def startTask(self):
-
-        self.gui.label1 = QtGui.QMovie("GUI images//system initialising.gif")
+    def start_gifs(self):
+        self.gui.label1 = QtGui.QMovie(gui_image("system initialising.gif"))
         self.gui.initialising.setMovie(self.gui.label1)
         self.gui.label1.start()
 
-        self.gui.label2 = QtGui.QMovie("GUI images//background.gif")
+        self.gui.label2 = QtGui.QMovie(gui_image("background.gif"))
         self.gui.backgroud.setMovie(self.gui.label2)
         self.gui.label2.start()
 
-        self.gui.label3 = QtGui.QMovie("GUI images//tumblr_nrqm32yH3W1r6xm5co1_640.gif")
+        self.gui.label3 = QtGui.QMovie(gui_image("tumblr_nrqm32yH3W1r6xm5co1_640.gif"))
         self.gui.voice.setMovie(self.gui.label3)
         self.gui.label3.start()
+
+    def startTask(self):
+
+        self.start_gifs()
 
         #timer = QTimer(self)
         #timer.timeout.connect(self)
@@ -70,6 +87,7 @@ class Gui_start(QMainWindow):
         self.gui.databasestatus.setText("ONLINE")
 
 Gui_App = QApplication(sys.argv)
+Gui_App.addLibraryPath(_QT_PLUGIN_DIR)
 Gui_Jarvis = Gui_start()
 Gui_Jarvis.show()
 exit(Gui_App.exec_())
