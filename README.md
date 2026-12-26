@@ -1,54 +1,195 @@
-# Voice Assistant System
+# JARVIS 2.0
 
-Python Voice Assistant: Powerful, intuitive, and personalized voice-controlled interface for efficient task execution. Empowers users with Python's capabilities, understanding and responding to commands accurately and quickly.
+JARVIS is a Windows desktop voice assistant written in Python. It listens through the microphone, speaks replies, and carries out spoken commands. A PyQt5 HUD lets the user start the assistant and open the new management windows.
 
-## Table of Contents
-- [Introduction](#introduction)
-- [Features](#features)
-- [Installation](#installation)
-- [Usage](#usage)
-- [Contributing](#contributing)
-- [License](#license)
-- [Contact](#contact)
-
-## Introduction
-
-The Voice Assistant System is designed to provide users with a powerful and intuitive voice-controlled interface. Leveraging Python, this assistant can understand and respond to a variety of commands, making task execution efficient and hands-free.
+This version keeps the original voice, GUI, wikiHow, Google search, Zoom and Telegram features, and adds complete contact management, personal notes, a CSV activity log, system information, and a help command.
 
 ## Features
 
-- Voice recognition and processing
-- Command execution
-- Personalized responses
-- Graphical User Interface (GUI) integration
+- Voice recognition and text-to-speech
+- Time-based greeting
+- Open Google, Zoom and Telegram
+- wikiHow method mode
+- Google search mode
+- MySQL contact management: add, display, search, update and delete
+- Personal notes stored in a CSV file
+- Automatic activity logging
+- System information
+- Help command and on-screen command list
+
+## Directory structure
+
+```
+JARVIS/
+├── main.py
+├── Jarvis_brain_gui.py
+├── gui/
+│   ├── __init__.py
+│   ├── main_window.py
+│   ├── gui_design.py
+│   ├── dialogs.py
+│   └── gui_images/
+├── modules/
+│   ├── __init__.py
+│   ├── voice.py
+│   ├── commands.py
+│   ├── contacts.py
+│   ├── notes.py
+│   ├── activity_log.py
+│   ├── system_info.py
+│   ├── help.py
+│   ├── paths.py
+│   └── app_bridge.py
+├── database/
+│   ├── __init__.py
+│   ├── connection.py
+│   ├── setup.sql
+│   ├── db_config.example.txt
+│   └── db_config.txt
+├── data/
+│   ├── notes.csv
+│   └── activity_log.csv
+├── documentation/
+├── requirements.txt
+└── README.md
+```
+
+`Jarvis_brain_gui.py` is kept as a compatibility launcher. The recommended entry point is `main.py`.
+
+## Dependencies
+
+The application uses:
+
+- Python 3.11
+- PyQt5
+- SpeechRecognition
+- PyAudio
+- pyttsx3
+- pywikihow
+- mysql-connector-python
+- pywin32
+- beautifulsoup4
+
+Install everything from the existing requirements file:
+
+```powershell
+pip install -r requirements.txt
+```
 
 ## Installation
 
-To get started with the Voice Assistant System, clone the repository and install the required dependencies:
+1. Install Python 3.11 on Windows.
+2. Open a terminal in the project folder.
+3. Create and activate a virtual environment if needed:
 
-```bash
-git clone https://github.com/the-developer-306/Voice-Assistant-System.git
-cd Voice-Assistant-System
-pip install -r Requirements.txt
+```powershell
+python -m venv venv
+.\venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-## Usage
-**Open and run the following file in your terminal**:
+4. Install and start MySQL Server.
+5. Copy `database/db_config.example.txt` to `database/db_config.txt` if the config file is missing.
+6. Edit `database/db_config.txt` with your local MySQL host, user, password and database name.
 
-```Jarvis_brain_gui.py```
+Example:
 
-## Contributing
+```
+host=localhost
+user=root
+password=
+database=datatank
+```
 
-Feel free to fork the repository and submit pull requests. For major changes, please open an issue first to discuss what you would like to change.
+Do not share `db_config.txt` if it contains a real password.
 
-## License
+## MySQL setup
 
-This project is licensed under the MIT License.
+Run `database/setup.sql` in MySQL, or execute:
 
-## Contact
+```sql
+CREATE DATABASE IF NOT EXISTS datatank;
+USE datatank;
 
-For any questions or suggestions, feel free to reach out:
+CREATE TABLE IF NOT EXISTS contacts (
+    CONTACT_ID INT AUTO_INCREMENT PRIMARY KEY,
+    NAME VARCHAR(100) NOT NULL,
+    SURNAME VARCHAR(100) NOT NULL,
+    MOBILE_NUMBER VARCHAR(20) NOT NULL,
+    bio VARCHAR(255)
+);
+```
 
-- GitHub: [the-developer-306](https://github.com/the-developer-306)
-- Email: [whilealivecode127.0.0.1@gmail.com](mailto:whilealivecode127.0.0.1@gmail.com)
+The original contacts table stored `NAME`, `SURNAME`, `MOBILE_NUMBER` and `bio`. `CONTACT_ID` was added so that update and delete can change exactly one record.
 
+If MySQL is not running, JARVIS still opens. Contact operations then show a clear connection error.
+
+## How to run
+
+From the project root:
+
+```powershell
+.\venv\Scripts\Activate.ps1
+python main.py
+```
+
+1. Wait for the HUD to appear.
+2. Click **TRIGGER JARVIS** to start listening.
+3. Use the HUD buttons or speak a command.
+4. Say **go to sleep** or click **SHUT ENGINE** to stop.
+
+## Voice commands
+
+### General
+- Help
+- What can you do?
+- Show available commands
+- Go to sleep
+
+### Application launching
+- Open Google Chrome / Open Chrome
+- Open Zoom / Trigger Zoom
+- Open Telegram / Check my Telegram
+
+### Web search and information
+- Search mode / Exit search mode
+- Method mode / Exit method mode
+- Connect to database / Connect to my database
+
+### Contact management
+- Add a contact
+- Show all contacts
+- Search contact
+- Update contact
+- Delete contact
+
+### Personal notes
+- Create a note / Create a new note
+- Show my notes
+- Search my notes
+- Delete a note
+
+### Activity log and system information
+- Show activity log
+- Show system information
+
+Commands that need longer typing, such as adding a contact or creating a note, open a GUI window.
+
+## GUI buttons
+
+- **CONTACTS** opens contact management
+- **NOTES** opens the notes manager
+- **ACTIVITY LOG** shows recent and complete logs
+- **SYSTEM INFO** shows computer details
+- **HELP** shows the command list
+- **DataBase** also opens contacts
+- **JARVIS** opens help
+- **Entry Log Time** opens the activity log
+- **Temperature** opens system information
+
+## Notes and activity files
+
+- Notes are stored in `data/notes.csv`
+- Activity records are stored in `data/activity_log.csv`
+
+Both files are created automatically if they are missing. Notes remain available after the application is closed and restarted.

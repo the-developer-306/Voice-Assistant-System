@@ -1,0 +1,6 @@
+# Copy this file to db_config.txt and enter your local MySQL details.
+# Do not share db_config.txt if it contains a real password.
+host=localhost
+user=root
+password=
+database=datatank
