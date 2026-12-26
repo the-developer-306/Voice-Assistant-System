@@ -7,7 +7,7 @@ COMMAND_CATEGORIES = [
         "category": "General commands",
         "commands": [
             ("Help / What can you do? / Show available commands", "Show this command list"),
-            ("Go to sleep", "Shut down JARVIS")
+            ("Go to sleep", "Shut down JAARVIS")
         ]
     },
     {
@@ -65,7 +65,7 @@ COMMAND_CATEGORIES = [
 def get_help_text():
     """Return the complete help text organised by category."""
     lines = []
-    lines.append("JARVIS Supported Commands")
+    lines.append("JAARVIS Supported Commands")
     lines.append("=" * 40)
 
     for group in COMMAND_CATEGORIES:

@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 
-# Form implementation generated from reading ui file 'JARVIS_GUI.ui'
+# Form implementation generated from reading ui file 'JAARVIS_GUI.ui'
 #
 # Created by: PyQt5 UI code generator 5.15.4
 #
@@ -34,17 +34,19 @@ class Ui_MainWindow(object):
         self.backgroud.setScaledContents(True)
         self.backgroud.setObjectName("backgroud")
         self.shutengine = QtWidgets.QPushButton(self.centralwidget)
-        self.shutengine.setGeometry(QtCore.QRect(1660, 930, 191, 51))
+        self.shutengine.setGeometry(QtCore.QRect(1608, 918, 292, 42))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(14)
+        font.setPointSize(12)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
         self.shutengine.setFont(font)
         self.shutengine.setAutoFillBackground(False)
         self.shutengine.setStyleSheet("background-color: transparent;\n"
-"font: 81 14pt \"Rockwell Extra Bold\";\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 12pt \"Rockwell Extra Bold\";\n"
 "color: rgb(255, 0, 0);")
         self.shutengine.setObjectName("shutengine")
         self.initialising = QtWidgets.QLabel(self.centralwidget)
@@ -67,184 +69,225 @@ class Ui_MainWindow(object):
         self.voice.setScaledContents(True)
         self.voice.setObjectName("voice")
         self.datetimebox = QtWidgets.QLabel(self.centralwidget)
-        self.datetimebox.setGeometry(QtCore.QRect(610, 10, 351, 111))
+        self.datetimebox.setGeometry(QtCore.QRect(620, 8, 310, 124))
         self.datetimebox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.datetimebox.setText("")
         self.datetimebox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.datetimebox.setScaledContents(True)
         self.datetimebox.setObjectName("datetimebox")
         self.miscellaneousbox = QtWidgets.QLabel(self.centralwidget)
-        self.miscellaneousbox.setGeometry(QtCore.QRect(1380, 130, 511, 151))
+        self.miscellaneousbox.setGeometry(QtCore.QRect(1280, 144, 640, 132))
         self.miscellaneousbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.miscellaneousbox.setText("")
         self.miscellaneousbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.miscellaneousbox.setScaledContents(True)
         self.miscellaneousbox.setObjectName("miscellaneousbox")
         self.tempbox = QtWidgets.QLabel(self.centralwidget)
-        self.tempbox.setGeometry(QtCore.QRect(1070, 10, 301, 111))
+        self.tempbox.setGeometry(QtCore.QRect(950, 8, 310, 124))
         self.tempbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.tempbox.setText("")
         self.tempbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.tempbox.setScaledContents(True)
         self.tempbox.setObjectName("tempbox")
-        self.jarvisbox = QtWidgets.QLabel(self.centralwidget)
-        self.jarvisbox.setGeometry(QtCore.QRect(1380, 10, 251, 81))
-        self.jarvisbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
-        self.jarvisbox.setText("")
-        self.jarvisbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
-        self.jarvisbox.setScaledContents(True)
-        self.jarvisbox.setObjectName("jarvisbox")
+        self.JAARVISbox = QtWidgets.QLabel(self.centralwidget)
+        self.JAARVISbox.setGeometry(QtCore.QRect(1280, 8, 310, 124))
+        self.JAARVISbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
+        self.JAARVISbox.setText("")
+        self.JAARVISbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
+        self.JAARVISbox.setScaledContents(True)
+        self.JAARVISbox.setObjectName("JAARVISbox")
         self.databasestatusbox = QtWidgets.QLabel(self.centralwidget)
-        self.databasestatusbox.setGeometry(QtCore.QRect(1640, 10, 251, 81))
+        self.databasestatusbox.setGeometry(QtCore.QRect(1610, 8, 310, 124))
         self.databasestatusbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.databasestatusbox.setText("")
         self.databasestatusbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.databasestatusbox.setScaledContents(True)
         self.databasestatusbox.setObjectName("databasestatusbox")
         self.shutbox = QtWidgets.QLabel(self.centralwidget)
-        self.shutbox.setGeometry(QtCore.QRect(1640, 920, 251, 81))
+        self.shutbox.setGeometry(QtCore.QRect(1570, 900, 370, 84))
         self.shutbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.shutbox.setText("")
         self.shutbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.shutbox.setScaledContents(True)
         self.shutbox.setObjectName("shutbox")
         self.triggerbox = QtWidgets.QLabel(self.centralwidget)
-        self.triggerbox.setGeometry(QtCore.QRect(1640, 820, 251, 81))
+        self.triggerbox.setGeometry(QtCore.QRect(1570, 808, 370, 84))
         self.triggerbox.setStyleSheet("font: 81 14pt \"Rockwell Extra Bold\";")
         self.triggerbox.setText("")
         self.triggerbox.setPixmap(QtGui.QPixmap(_gui_image("d8oq3pw-f464437c-92a3-49f3-ba8e-bbfd3d52f543.png")))
         self.triggerbox.setScaledContents(True)
         self.triggerbox.setObjectName("triggerbox")
-        self.triggerjarvis = QtWidgets.QPushButton(self.centralwidget)
-        self.triggerjarvis.setGeometry(QtCore.QRect(1670, 830, 191, 51))
+        self.triggerJAARVIS = QtWidgets.QPushButton(self.centralwidget)
+        self.triggerJAARVIS.setGeometry(QtCore.QRect(1608, 824, 292, 42))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(14)
+        font.setPointSize(12)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
-        self.triggerjarvis.setFont(font)
-        self.triggerjarvis.setAutoFillBackground(False)
-        self.triggerjarvis.setStyleSheet("background-color: transparent;\n"
-"font: 81 14pt \"Rockwell Extra Bold\";\n"
+        self.triggerJAARVIS.setFont(font)
+        self.triggerJAARVIS.setAutoFillBackground(False)
+        self.triggerJAARVIS.setStyleSheet("background-color: transparent;\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 12pt \"Rockwell Extra Bold\";\n"
 "color: rgb(85, 255, 0);")
-        self.triggerjarvis.setObjectName("triggerjarvis")
+        self.triggerJAARVIS.setObjectName("triggerJAARVIS")
         self.datetime = QtWidgets.QTextBrowser(self.centralwidget)
-        self.datetime.setGeometry(QtCore.QRect(630, 30, 301, 51))
+        self.datetime.setGeometry(QtCore.QRect(648, 22, 236, 40))
         self.datetime.setStyleSheet("background-color:transparent;\n"
-"border-radius: none;\n"
-"font: 81 28pt \"Rockwell Extra Bold\";\n"
+"border: none;\n"
+"font: 81 16pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
         self.datetime.setObjectName("datetime")
         self.temp = QtWidgets.QTextBrowser(self.centralwidget)
-        self.temp.setGeometry(QtCore.QRect(1080, 30, 271, 61))
+        self.temp.setGeometry(QtCore.QRect(978, 22, 236, 40))
         self.temp.setStyleSheet("background-color:transparent;\n"
-"border-radius: none;\n"
-"font: 81 14pt \"Rockwell Extra Bold\";\n"
+"border: none;\n"
+"font: 81 16pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
         self.temp.setObjectName("temp")
-        self.jarvisstatus = QtWidgets.QTextBrowser(self.centralwidget)
-        self.jarvisstatus.setGeometry(QtCore.QRect(1390, 20, 221, 41))
-        self.jarvisstatus.setStyleSheet("background-color:transparent;\n"
-"border-radius: none;\n"
-"font: 81 20pt \"Rockwell Extra Bold\";\n"
+        self.JAARVISstatus = QtWidgets.QTextBrowser(self.centralwidget)
+        self.JAARVISstatus.setGeometry(QtCore.QRect(1308, 22, 236, 40))
+        self.JAARVISstatus.setStyleSheet("background-color:transparent;\n"
+"border: none;\n"
+"font: 81 16pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
-        self.jarvisstatus.setObjectName("jarvisstatus")
+        self.JAARVISstatus.setObjectName("JAARVISstatus")
         self.databasestatus = QtWidgets.QTextBrowser(self.centralwidget)
-        self.databasestatus.setGeometry(QtCore.QRect(1650, 20, 221, 41))
+        self.databasestatus.setGeometry(QtCore.QRect(1638, 22, 236, 40))
         self.databasestatus.setStyleSheet("background-color:transparent;\n"
-"border-radius: none;\n"
-"font: 81 20pt \"Rockwell Extra Bold\";\n"
+"border: none;\n"
+"font: 81 16pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
         self.databasestatus.setObjectName("databasestatus")
         self.miscellaneous = QtWidgets.QTextBrowser(self.centralwidget)
-        self.miscellaneous.setGeometry(QtCore.QRect(1400, 150, 461, 101))
+        self.miscellaneous.setGeometry(QtCore.QRect(1316, 164, 540, 62))
         self.miscellaneous.setStyleSheet("background-color:transparent;\n"
-"border-radius: none;\n"
-"font: 81 8pt \"Rockwell Extra Bold\";\n"
+"border: none;\n"
+"font: 81 11pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
         self.miscellaneous.setObjectName("miscellaneous")
-        self.triggerjarvis_2 = QtWidgets.QPushButton(self.centralwidget)
-        self.triggerjarvis_2.setGeometry(QtCore.QRect(1770, 70, 101, 20))
+        self.triggerJAARVIS_2 = QtWidgets.QPushButton(self.centralwidget)
+        self.triggerJAARVIS_2.setGeometry(QtCore.QRect(1638, 64, 236, 24))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(11)
+        font.setPointSize(10)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
-        self.triggerjarvis_2.setFont(font)
-        self.triggerjarvis_2.setAutoFillBackground(False)
-        self.triggerjarvis_2.setStyleSheet("background-color: transparent;\n"
-"font: 81 11pt \"Rockwell Extra Bold\";\n"
+        self.triggerJAARVIS_2.setFont(font)
+        self.triggerJAARVIS_2.setAutoFillBackground(False)
+        self.triggerJAARVIS_2.setStyleSheet("background-color: transparent;\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 10pt \"Rockwell Extra Bold\";\n"
 "color: rgb(255, 0, 127);")
-        self.triggerjarvis_2.setObjectName("triggerjarvis_2")
-        self.triggerjarvis_3 = QtWidgets.QPushButton(self.centralwidget)
-        self.triggerjarvis_3.setGeometry(QtCore.QRect(1510, 70, 101, 20))
+        self.triggerJAARVIS_2.setObjectName("triggerJAARVIS_2")
+        self.triggerJAARVIS_3 = QtWidgets.QPushButton(self.centralwidget)
+        self.triggerJAARVIS_3.setGeometry(QtCore.QRect(1308, 64, 236, 24))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(11)
+        font.setPointSize(10)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
-        self.triggerjarvis_3.setFont(font)
-        self.triggerjarvis_3.setAutoFillBackground(False)
-        self.triggerjarvis_3.setStyleSheet("background-color: transparent;\n"
-"font: 81 11pt \"Rockwell Extra Bold\";\n"
+        self.triggerJAARVIS_3.setFont(font)
+        self.triggerJAARVIS_3.setAutoFillBackground(False)
+        self.triggerJAARVIS_3.setStyleSheet("background-color: transparent;\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 10pt \"Rockwell Extra Bold\";\n"
 "color: rgb(255, 0, 0);")
-        self.triggerjarvis_3.setObjectName("triggerjarvis_3")
-        self.triggerjarvis_4 = QtWidgets.QPushButton(self.centralwidget)
-        self.triggerjarvis_4.setGeometry(QtCore.QRect(790, 90, 141, 31))
+        self.triggerJAARVIS_3.setObjectName("triggerJAARVIS_3")
+        self.triggerJAARVIS_4 = QtWidgets.QPushButton(self.centralwidget)
+        self.triggerJAARVIS_4.setGeometry(QtCore.QRect(648, 64, 236, 24))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(11)
+        font.setPointSize(10)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
-        self.triggerjarvis_4.setFont(font)
-        self.triggerjarvis_4.setAutoFillBackground(False)
-        self.triggerjarvis_4.setStyleSheet("background-color: transparent;\n"
-"font: 81 11pt \"Rockwell Extra Bold\";\n"
+        self.triggerJAARVIS_4.setFont(font)
+        self.triggerJAARVIS_4.setAutoFillBackground(False)
+        self.triggerJAARVIS_4.setStyleSheet("background-color: transparent;\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 10pt \"Rockwell Extra Bold\";\n"
 "color: rgb(0, 255, 0);")
-        self.triggerjarvis_4.setObjectName("triggerjarvis_4")
-        self.triggerjarvis_5 = QtWidgets.QPushButton(self.centralwidget)
-        self.triggerjarvis_5.setGeometry(QtCore.QRect(1220, 80, 141, 41))
+        self.triggerJAARVIS_4.setObjectName("triggerJAARVIS_4")
+        self.triggerJAARVIS_5 = QtWidgets.QPushButton(self.centralwidget)
+        self.triggerJAARVIS_5.setGeometry(QtCore.QRect(978, 64, 236, 24))
         font = QtGui.QFont()
         font.setFamily("Rockwell Extra Bold")
-        font.setPointSize(11)
+        font.setPointSize(10)
         font.setBold(False)
         font.setItalic(False)
         font.setWeight(10)
-        self.triggerjarvis_5.setFont(font)
-        self.triggerjarvis_5.setAutoFillBackground(False)
-        self.triggerjarvis_5.setStyleSheet("background-color: transparent;\n"
-"font: 81 11pt \"Rockwell Extra Bold\";\n"
+        self.triggerJAARVIS_5.setFont(font)
+        self.triggerJAARVIS_5.setAutoFillBackground(False)
+        self.triggerJAARVIS_5.setStyleSheet("background-color: transparent;\n"
+"border: none;\n"
+"padding: 0px;\n"
+"font: 81 10pt \"Rockwell Extra Bold\";\n"
 "color: rgb(255, 255, 0);")
-        self.triggerjarvis_5.setObjectName("triggerjarvis_5")
+        self.triggerJAARVIS_5.setObjectName("triggerJAARVIS_5")
+        self._fit_hud_text()
         self.backgroud.raise_()
         self.initialising.raise_()
         self.voice.raise_()
         self.miscellaneousbox.raise_()
         self.tempbox.raise_()
-        self.jarvisbox.raise_()
+        self.JAARVISbox.raise_()
         self.databasestatusbox.raise_()
         self.shutbox.raise_()
         self.shutengine.raise_()
         self.triggerbox.raise_()
-        self.triggerjarvis.raise_()
+        self.triggerJAARVIS.raise_()
         self.datetimebox.raise_()
         self.datetime.raise_()
-        self.jarvisstatus.raise_()
+        self.JAARVISstatus.raise_()
         self.databasestatus.raise_()
         self.miscellaneous.raise_()
         self.temp.raise_()
-        self.triggerjarvis_2.raise_()
-        self.triggerjarvis_3.raise_()
-        self.triggerjarvis_4.raise_()
-        self.triggerjarvis_5.raise_()
+        self.triggerJAARVIS_2.raise_()
+        self.triggerJAARVIS_3.raise_()
+        self.triggerJAARVIS_4.raise_()
+        self.triggerJAARVIS_5.raise_()
         MainWindow.setCentralWidget(self.centralwidget)
 
         self.retranslateUi(MainWindow)
         QtCore.QMetaObject.connectSlotsByName(MainWindow)
+
+    def _fit_hud_text(self):
+        """Keep readout text inside the frame and stop the browsers from scrolling."""
+        readouts = (
+            self.datetime,
+            self.temp,
+            self.JAARVISstatus,
+            self.databasestatus,
+            self.miscellaneous,
+        )
+        for widget in readouts:
+            widget.setFrameShape(QtWidgets.QFrame.NoFrame)
+            widget.setVerticalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+            widget.setHorizontalScrollBarPolicy(QtCore.Qt.ScrollBarAlwaysOff)
+            widget.setLineWrapMode(QtWidgets.QTextEdit.WidgetWidth)
+            widget.document().setDocumentMargin(0)
+            widget.viewport().setAutoFillBackground(False)
+            original_set_text = widget.setText
+
+            def set_text(value, browser=widget, writer=original_set_text):
+                writer(value)
+                cursor = browser.textCursor()
+                cursor.select(QtGui.QTextCursor.Document)
+                block_format = cursor.blockFormat()
+                block_format.setAlignment(QtCore.Qt.AlignHCenter)
+                cursor.setBlockFormat(block_format)
+                cursor.movePosition(QtGui.QTextCursor.Start)
+                browser.setTextCursor(cursor)
+
+            widget.setText = set_text
 
     def retranslateUi(self, MainWindow):
         _translate = QtCore.QCoreApplication.translate
@@ -252,11 +295,11 @@ class Ui_MainWindow(object):
         self.backgroud.setStyleSheet(_translate("MainWindow", "background:transparent;\n"
 "border:none;"))
         self.shutengine.setText(_translate("MainWindow", "SHUT ENGINE"))
-        self.triggerjarvis.setText(_translate("MainWindow", "TRIGGER JARVIS"))
-        self.triggerjarvis_2.setText(_translate("MainWindow", "DataBase"))
-        self.triggerjarvis_3.setText(_translate("MainWindow", "JARVIS"))
-        self.triggerjarvis_4.setText(_translate("MainWindow", "Entry Log Time"))
-        self.triggerjarvis_5.setText(_translate("MainWindow", "Temperature"))
+        self.triggerJAARVIS.setText(_translate("MainWindow", "TRIGGER JAARVIS"))
+        self.triggerJAARVIS_2.setText(_translate("MainWindow", "DataBase"))
+        self.triggerJAARVIS_3.setText(_translate("MainWindow", "JAARVIS"))
+        self.triggerJAARVIS_4.setText(_translate("MainWindow", "Entry Log Time"))
+        self.triggerJAARVIS_5.setText(_translate("MainWindow", "Temperature"))
 
 
 if __name__ == "__main__":

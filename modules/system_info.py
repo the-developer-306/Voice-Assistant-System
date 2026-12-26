@@ -51,7 +51,7 @@ def format_system_information():
 
 
 def get_short_system_summary():
-    """Return a short sentence that JARVIS can speak aloud."""
+    """Return a short sentence that JAARVIS can speak aloud."""
     information = get_system_information()
     summary = (
         "This computer is named " + str(information["hostname"]) +

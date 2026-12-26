@@ -63,7 +63,7 @@ class ContactsDialog(QtWidgets.QDialog):
 
     def __init__(self, parent=None, start_mode="view"):
         super().__init__(parent)
-        self.setWindowTitle("JARVIS Contact Management")
+        self.setWindowTitle("JAARVIS Contact Management")
         self.resize(820, 560)
         self.setStyleSheet(DIALOG_STYLE)
         self.selected_contact_id = None
@@ -255,7 +255,7 @@ class NotesDialog(QtWidgets.QDialog):
 
     def __init__(self, parent=None, start_mode="view"):
         super().__init__(parent)
-        self.setWindowTitle("JARVIS Personal Notes")
+        self.setWindowTitle("JAARVIS Personal Notes")
         self.resize(760, 560)
         self.setStyleSheet(DIALOG_STYLE)
         self.selected_note_id = None
@@ -403,7 +403,7 @@ class ActivityLogDialog(QtWidgets.QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("JARVIS Activity Log")
+        self.setWindowTitle("JAARVIS Activity Log")
         self.resize(820, 520)
         self.setStyleSheet(DIALOG_STYLE)
         self.build_ui()
@@ -467,7 +467,7 @@ class SystemInfoDialog(QtWidgets.QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("JARVIS System Information")
+        self.setWindowTitle("JAARVIS System Information")
         self.resize(620, 320)
         self.setStyleSheet(DIALOG_STYLE)
 
@@ -492,7 +492,7 @@ class HelpDialog(QtWidgets.QDialog):
 
     def __init__(self, parent=None):
         super().__init__(parent)
-        self.setWindowTitle("JARVIS Help")
+        self.setWindowTitle("JAARVIS Help")
         self.resize(760, 560)
         self.setStyleSheet(DIALOG_STYLE)
 

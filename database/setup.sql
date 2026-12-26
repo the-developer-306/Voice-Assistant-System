@@ -1,4 +1,4 @@
--- JARVIS 2.0 database setup
+-- JAARVIS 2.0 database setup
 -- Run this script in MySQL if the database and contacts table are not already present.
 --
 -- Existing projects used:

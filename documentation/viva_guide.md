@@ -1,4 +1,4 @@
-# JARVIS 2.0 — Viva Guide
+# JAARVIS 2.0 — Viva Guide
 
 This note explains the new modules in simple CBSE Class XII language.
 
@@ -7,6 +7,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Open and close the MySQL connection.
 
 **Important functions**
+
 - `load_db_config()` reads `host`, `user`, `password` and `database` from a text file using `open()`, `readlines()` and string splitting.
 - `get_connection()` calls `mysql.connector.connect()` and returns `None` if MySQL is not available.
 - `close_connection()` closes the cursor and the connection.
@@ -19,6 +20,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Perform CRUD operations on the `contacts` table.
 
 **Important functions**
+
 - `validate_contact()` checks name, surname and mobile number with `if` conditions and a `for` loop.
 - `add_contact()` uses `INSERT` with `%s` placeholders.
 - `get_all_contacts()` uses `SELECT` and `fetchall()`.
@@ -34,6 +36,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Store personal notes in `data/notes.csv`.
 
 **Important functions**
+
 - `create_notes_file_if_missing()` creates the CSV file with a header.
 - `read_all_notes()` uses `csv.reader()`.
 - `create_note()` uses `csv.writer()` in append mode.
@@ -47,6 +50,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Record important actions in `data/activity_log.csv`.
 
 **Important functions**
+
 - `log_activity()` appends one row with ID, activity, date, time and status.
 - `get_recent_logs()` returns the latest records.
 - `format_complete_log()` returns the full log as text.
@@ -58,6 +62,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Collect basic computer information.
 
 **Important functions**
+
 - `get_system_information()` uses `platform` and `socket`.
 - `format_system_information()` returns the details as organised text.
 
@@ -68,6 +73,7 @@ This note explains the new modules in simple CBSE Class XII language.
 **Purpose:** Keep one list of supported commands.
 
 **Important functions**
+
 - `get_help_text()` builds the full help screen.
 - `get_short_help_speech()` returns a short spoken introduction.
 

@@ -1,4 +1,4 @@
-# JARVIS 2.0 entry point.
+# JAARVIS 2.0 entry point.
 # Run this file from the project root:
 #     python main.py
 

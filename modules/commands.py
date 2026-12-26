@@ -421,10 +421,10 @@ def executer():
     """Start-up speech followed by the continuous listen-and-act loop."""
     speak("Initialising the engines, initiating the processing units, connecting to the artificial intelligence databases, setting up the environment variables, creating storage units")
     speak("All initialisations done... virtual memory created")
-    speak("Welcome Sir. I am Jarvis, online and ready to assist you.")
+    speak("Welcome Sir. I am JAARVIS, online and ready to assist you.")
     wishme()
-    log_activity("JARVIS voice engine started", "Success")
-    update_status("JARVIS is listening")
+    log_activity("JAARVIS voice engine started", "Success")
+    update_status("JAARVIS is listening")
 
     while True:
         userinput = takeCommand()

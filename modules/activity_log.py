@@ -1,5 +1,5 @@
 # Activity log module
-# Records important JARVIS actions in a CSV file using the csv module.
+# Records important JAARVIS actions in a CSV file using the csv module.
 
 import csv
 import datetime

@@ -1,5 +1,5 @@
 # Compatibility launcher.
-# Older instructions started JARVIS with Jarvis_brain_gui.py.
+# Older instructions started JAARVIS with JAARVIS_brain_gui.py.
 # The current entry point is main.py, but this file still opens the same application.
 
 import os

@@ -1,6 +1,6 @@
-# JARVIS 2.0
+# JAARVIS 2.0
 
-JARVIS is a Windows desktop voice assistant written in Python. It listens through the microphone, speaks replies, and carries out spoken commands. A PyQt5 HUD lets the user start the assistant and open the new management windows.
+JAARVIS is a Windows desktop voice assistant written in Python. It listens through the microphone, speaks replies, and carries out spoken commands. A PyQt5 HUD lets the user start the assistant and open the new management windows.
 
 This version keeps the original voice, GUI, wikiHow, Google search, Zoom and Telegram features, and adds complete contact management, personal notes, a CSV activity log, system information, and a help command.
 
@@ -20,9 +20,9 @@ This version keeps the original voice, GUI, wikiHow, Google search, Zoom and Tel
 ## Directory structure
 
 ```
-JARVIS/
+JAARVIS/
 ├── main.py
-├── Jarvis_brain_gui.py
+├── JAARVIS_brain_gui.py
 ├── gui/
 │   ├── __init__.py
 │   ├── main_window.py
@@ -54,7 +54,7 @@ JARVIS/
 └── README.md
 ```
 
-`Jarvis_brain_gui.py` is kept as a compatibility launcher. The recommended entry point is `main.py`.
+`JAARVIS_brain_gui.py` is kept as a compatibility launcher. The recommended entry point is `main.py`.
 
 ## Dependencies
 
@@ -122,7 +122,7 @@ CREATE TABLE IF NOT EXISTS contacts (
 
 The original contacts table stored `NAME`, `SURNAME`, `MOBILE_NUMBER` and `bio`. `CONTACT_ID` was added so that update and delete can change exactly one record.
 
-If MySQL is not running, JARVIS still opens. Contact operations then show a clear connection error.
+If MySQL is not running, JAARVIS still opens. Contact operations then show a clear connection error.
 
 ## How to run
 
@@ -134,29 +134,33 @@ python main.py
 ```
 
 1. Wait for the HUD to appear.
-2. Click **TRIGGER JARVIS** to start listening.
+2. Click **TRIGGER JAARVIS** to start listening.
 3. Use the HUD buttons or speak a command.
 4. Say **go to sleep** or click **SHUT ENGINE** to stop.
 
 ## Voice commands
 
 ### General
+
 - Help
 - What can you do?
 - Show available commands
 - Go to sleep
 
 ### Application launching
+
 - Open Google Chrome / Open Chrome
 - Open Zoom / Trigger Zoom
 - Open Telegram / Check my Telegram
 
 ### Web search and information
+
 - Search mode / Exit search mode
 - Method mode / Exit method mode
 - Connect to database / Connect to my database
 
 ### Contact management
+
 - Add a contact
 - Show all contacts
 - Search contact
@@ -164,12 +168,14 @@ python main.py
 - Delete contact
 
 ### Personal notes
+
 - Create a note / Create a new note
 - Show my notes
 - Search my notes
 - Delete a note
 
 ### Activity log and system information
+
 - Show activity log
 - Show system information
 
@@ -183,7 +189,7 @@ Commands that need longer typing, such as adding a contact or creating a note, o
 - **SYSTEM INFO** shows computer details
 - **HELP** shows the command list
 - **DataBase** also opens contacts
-- **JARVIS** opens help
+- **JAARVIS** opens help
 - **Entry Log Time** opens the activity log
 - **Temperature** opens system information
 

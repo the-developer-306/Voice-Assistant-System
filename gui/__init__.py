@@ -1,1 +1,1 @@
-# GUI package for the JARVIS desktop interface.
+# GUI package for the JAARVIS desktop interface.

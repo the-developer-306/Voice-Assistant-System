@@ -1,1 +1,1 @@
-# Application functionality modules for JARVIS.
+# Application functionality modules for JAARVIS.

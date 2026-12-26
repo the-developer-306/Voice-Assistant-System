@@ -28,7 +28,7 @@ def wishme():
         speak("Good Afternoon BOSS")
     else:
         speak("Good evening BOSS")
-    speak("greetings from JARVIS")
+    speak("greetings from JAARVIS")
 
 
 def takeCommand():

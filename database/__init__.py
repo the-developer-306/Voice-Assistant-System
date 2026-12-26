@@ -1,1 +1,1 @@
-# Database connection helpers for JARVIS.
+# Database connection helpers for JAARVIS.

@@ -1,4 +1,4 @@
-# Main GUI window for JARVIS.
+# Main GUI window for JAARVIS.
 # This file keeps the original HUD and connects the new feature buttons.
 
 import datetime
@@ -54,17 +54,17 @@ class Gui_start(QMainWindow):
 
         self.gui = Ui_MainWindow()
         self.gui.setupUi(self)
-        self.setWindowTitle("JARVIS")
+        self.setWindowTitle("JAARVIS")
         self.voice_thread = None
         self.start_gifs()
         self.add_feature_controls()
 
-        self.gui.triggerjarvis.clicked.connect(self.startTask)
+        self.gui.triggerJAARVIS.clicked.connect(self.startTask)
         self.gui.shutengine.clicked.connect(self.close)
-        self.gui.triggerjarvis_2.clicked.connect(self.open_contacts_window)
-        self.gui.triggerjarvis_3.clicked.connect(self.open_help_window)
-        self.gui.triggerjarvis_4.clicked.connect(self.open_activity_window)
-        self.gui.triggerjarvis_5.clicked.connect(self.open_system_window)
+        self.gui.triggerJAARVIS_2.clicked.connect(self.open_contacts_window)
+        self.gui.triggerJAARVIS_3.clicked.connect(self.open_help_window)
+        self.gui.triggerJAARVIS_4.clicked.connect(self.open_activity_window)
+        self.gui.triggerJAARVIS_5.clicked.connect(self.open_system_window)
         self.fit_window_to_screen()
 
         self.panel_requested.connect(self.open_requested_panel)
@@ -76,7 +76,7 @@ class Gui_start(QMainWindow):
         log_activity("Application launched", "Success")
 
     def add_feature_controls(self):
-        """Add working buttons for the new JARVIS 2.0 features."""
+        """Add working buttons for the new JAARVIS 2.0 features."""
         button_style = (
             "background-color: rgba(0, 20, 10, 160);"
             "color: rgb(0, 255, 0);"
@@ -136,12 +136,12 @@ class Gui_start(QMainWindow):
 
         # On smaller screens the original right-side buttons can fall outside the window.
         if screen.width() < 1900:
-            self.gui.triggerbox.setGeometry(40, 700, 251, 81)
-            self.gui.triggerjarvis.setGeometry(70, 715, 191, 51)
-            self.gui.shutbox.setGeometry(310, 700, 251, 81)
-            self.gui.shutengine.setGeometry(340, 715, 191, 51)
+            self.gui.triggerbox.setGeometry(40, 700, 370, 84)
+            self.gui.triggerJAARVIS.setGeometry(78, 716, 292, 42)
+            self.gui.shutbox.setGeometry(430, 700, 370, 84)
+            self.gui.shutengine.setGeometry(468, 716, 292, 42)
             self.gui.triggerbox.raise_()
-            self.gui.triggerjarvis.raise_()
+            self.gui.triggerJAARVIS.raise_()
             self.gui.shutbox.raise_()
             self.gui.shutengine.raise_()
 
@@ -164,7 +164,7 @@ class Gui_start(QMainWindow):
         tnow = datetime.datetime.now().strftime("%H:%M:%S")
         self.gui.datetime.setText(tnow)
 
-        self.gui.jarvisstatus.setText("ONLINE")
+        self.gui.JAARVISstatus.setText("ONLINE")
         self.gui.temp.setText("27°C")
 
         if is_database_online() or database_variable == 1:
@@ -173,12 +173,12 @@ class Gui_start(QMainWindow):
             self.gui.databasestatus.setText("OFFLINE")
 
         if self.voice_thread is not None and self.voice_thread.isRunning():
-            self.show_status_message("JARVIS is already running")
+            self.show_status_message("JAARVIS is already running")
             return
 
         self.voice_thread = MainThread()
         self.voice_thread.start()
-        self.show_status_message("JARVIS triggered")
+        self.show_status_message("JAARVIS triggered")
 
     def database(self):
         self.gui.databasestatus.setText("ONLINE")
@@ -248,9 +248,9 @@ class Gui_start(QMainWindow):
 
 
 def run_application():
-    """Create the Qt application and show the JARVIS window."""
+    """Create the Qt application and show the JAARVIS window."""
     gui_app = QApplication(sys.argv)
     gui_app.addLibraryPath(_QT_PLUGIN_DIR)
-    gui_jarvis = Gui_start()
-    gui_jarvis.show()
+    gui_JAARVIS = Gui_start()
+    gui_JAARVIS.show()
     sys.exit(gui_app.exec_())

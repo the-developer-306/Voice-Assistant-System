@@ -1,6 +1,6 @@
-# JARVIS 2.0 — What Changed and How It Works Now
+# JAARVIS 2.0 — What Changed and How It Works Now
 
-This file explains the project after the JARVIS 2.0 update. It covers:
+This file explains the project after the JAARVIS 2.0 update. It covers:
 
 1. What the old project looked like
 2. What was moved or rewritten
@@ -16,11 +16,11 @@ The original voice assistant behaviour is still present. The new work mainly reo
 
 Before the update, almost everything lived in three Python files in the project root:
 
-| Old file | Old responsibility |
-| --- | --- |
-| `Jarvis_brain_gui.py` | Started the PyQt5 window and launched the voice loop on a background thread |
-| `jarvisgui.py` | Contained the HUD layout generated from Qt Designer |
-| `main.py` | Contained speech, greeting, command matching, app launching, wikiHow, Google search, and MySQL contact insert |
+| Old file               | Old responsibility                                                                                            |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `JAARVIS_brain_gui.py` | Started the PyQt5 window and launched the voice loop on a background thread                                   |
+| `JAARVISgui.py`        | Contained the HUD layout generated from Qt Designer                                                           |
+| `main.py`              | Contained speech, greeting, command matching, app launching, wikiHow, Google search, and MySQL contact insert |
 
 Images were stored in `gui_images/`.
 
@@ -33,9 +33,9 @@ The old database code could only **insert** a contact. Fetch, search, update, an
 The project is now split by responsibility.
 
 ```
-JARVIS/
+JAARVIS/
 ├── main.py                      # Current entry point
-├── Jarvis_brain_gui.py          # Old launcher, still works
+├── JAARVIS_brain_gui.py          # Old launcher, still works
 ├── gui/
 │   ├── main_window.py           # HUD controller and feature buttons
 │   ├── gui_design.py            # Original HUD layout
@@ -64,16 +64,16 @@ JARVIS/
 
 ### File movement map
 
-| Old location | New location | Why it moved |
-| --- | --- | --- |
-| `jarvisgui.py` | `gui/gui_design.py` | GUI layout belongs with the other GUI files |
-| `gui_images/` | `gui/gui_images/` | Images stay next to the GUI layout |
-| Voice and command code from old `main.py` | `modules/voice.py` and `modules/commands.py` | Speech and command handling are now separate |
-| Database code from old `main.py` | `database/connection.py` and `modules/contacts.py` | Connection logic is separate from contact operations |
-| Old `Jarvis_brain_gui.py` window code | `gui/main_window.py` | The HUD controller now lives in the `gui` folder |
-| Old `main.py` | Replaced by a short starter file | `main.py` now only starts the application |
+| Old location                              | New location                                       | Why it moved                                         |
+| ----------------------------------------- | -------------------------------------------------- | ---------------------------------------------------- |
+| `JAARVISgui.py`                           | `gui/gui_design.py`                                | GUI layout belongs with the other GUI files          |
+| `gui_images/`                             | `gui/gui_images/`                                  | Images stay next to the GUI layout                   |
+| Voice and command code from old `main.py` | `modules/voice.py` and `modules/commands.py`       | Speech and command handling are now separate         |
+| Database code from old `main.py`          | `database/connection.py` and `modules/contacts.py` | Connection logic is separate from contact operations |
+| Old `JAARVIS_brain_gui.py` window code    | `gui/main_window.py`                               | The HUD controller now lives in the `gui` folder     |
+| Old `main.py`                             | Replaced by a short starter file                   | `main.py` now only starts the application            |
 
-`Jarvis_brain_gui.py` was kept so older instructions still work. Both `python main.py` and `python Jarvis_brain_gui.py` open the same program.
+`JAARVIS_brain_gui.py` was kept so older instructions still work. Both `python main.py` and `python JAARVIS_brain_gui.py` open the same program.
 
 ---
 
@@ -84,10 +84,10 @@ JARVIS/
 3. The HUD is drawn using `gui/gui_design.py`.
 4. New buttons are added: **CONTACTS**, **NOTES**, **ACTIVITY LOG**, **SYSTEM INFO**, and **HELP**.
 5. A **Features** menu is also added at the top of the window.
-6. When you click **TRIGGER JARVIS**, a background thread starts `modules.commands.executer()`.
-7. JARVIS speaks the startup lines, greets you, and then repeatedly listens for commands.
+6. When you click **TRIGGER JAARVIS**, a background thread starts `modules.commands.executer()`.
+7. JAARVIS speaks the startup lines, greets you, and then repeatedly listens for commands.
 
-The original HUD design, GIFs, **TRIGGER JARVIS**, and **SHUT ENGINE** are still used. The miscellaneous panel now shows short status messages such as the last command.
+The original HUD design, GIFs, **TRIGGER JAARVIS**, and **SHUT ENGINE** are still used. The miscellaneous panel now shows short status messages such as the last command.
 
 ### How voice commands reach the GUI
 
@@ -104,18 +104,18 @@ When you say a command such as “Add a contact”, `modules/commands.py` asks t
 
 These original features were kept, with a few implementation changes.
 
-| Feature | Where it lives now | What changed |
-| --- | --- | --- |
-| Text-to-speech | `modules/voice.py` → `speak()` | Same SAPI5 method, moved out of old `main.py` |
-| Speech recognition | `modules/voice.py` → `takeCommand()` | Same Google recognition flow; failures still return `"none"` |
-| Greeting | `modules/voice.py` → `wishme()` | Same morning / afternoon / evening logic |
-| Open Chrome / Google | `modules/commands.py` → `open_google_chrome()` | Still opens Google in the default browser |
-| Open Zoom | `modules/commands.py` → `open_zoom()` | Path is built from the current user folder instead of `C:\Users\prath\...` |
-| Open Telegram | `modules/commands.py` → `open_telegram()` | Same idea; still checks whether the file exists |
-| Method mode | `modules/commands.py` → `run_method_mode()` | wikiHow lookup is unchanged |
-| Search mode | `modules/commands.py` → `run_search_mode()` | Google search is unchanged |
-| Connect to database | `modules/commands.py` → `connect_to_database()` | Now uses the new connection module and can continue into contact actions |
-| Go to sleep | `modules/commands.py` → `process_command()` | Still speaks the shutdown lines and exits |
+| Feature              | Where it lives now                              | What changed                                                               |
+| -------------------- | ----------------------------------------------- | -------------------------------------------------------------------------- |
+| Text-to-speech       | `modules/voice.py` → `speak()`                  | Same SAPI5 method, moved out of old `main.py`                              |
+| Speech recognition   | `modules/voice.py` → `takeCommand()`            | Same Google recognition flow; failures still return `"none"`               |
+| Greeting             | `modules/voice.py` → `wishme()`                 | Same morning / afternoon / evening logic                                   |
+| Open Chrome / Google | `modules/commands.py` → `open_google_chrome()`  | Still opens Google in the default browser                                  |
+| Open Zoom            | `modules/commands.py` → `open_zoom()`           | Path is built from the current user folder instead of `C:\Users\prath\...` |
+| Open Telegram        | `modules/commands.py` → `open_telegram()`       | Same idea; still checks whether the file exists                            |
+| Method mode          | `modules/commands.py` → `run_method_mode()`     | wikiHow lookup is unchanged                                                |
+| Search mode          | `modules/commands.py` → `run_search_mode()`     | Google search is unchanged                                                 |
+| Connect to database  | `modules/commands.py` → `connect_to_database()` | Now uses the new connection module and can continue into contact actions   |
+| Go to sleep          | `modules/commands.py` → `process_command()`     | Still speaks the shutdown lines and exits                                  |
 
 Command matching now uses `if` / `elif` / `else` in `process_command()`. Longer phrases such as `search my notes` are checked before shorter phrases such as `search mode`, so one command does not accidentally start another.
 
@@ -129,15 +129,15 @@ You can add, display, search, update, and delete contacts. The same operations a
 
 ### Where it is implemented
 
-| Part | File |
-| --- | --- |
-| Database connection | `database/connection.py` |
-| Table setup | `database/setup.sql` |
-| Login details | `database/db_config.txt` |
-| Contact operations | `modules/contacts.py` |
-| Contact window | `gui/dialogs.py` → `ContactsDialog` |
-| Voice handling | `modules/commands.py` → `handle_add_contact()`, `handle_show_contacts()`, and related functions |
-| HUD buttons | `gui/main_window.py` → **CONTACTS** and **DataBase** |
+| Part                | File                                                                                            |
+| ------------------- | ----------------------------------------------------------------------------------------------- |
+| Database connection | `database/connection.py`                                                                        |
+| Table setup         | `database/setup.sql`                                                                            |
+| Login details       | `database/db_config.txt`                                                                        |
+| Contact operations  | `modules/contacts.py`                                                                           |
+| Contact window      | `gui/dialogs.py` → `ContactsDialog`                                                             |
+| Voice handling      | `modules/commands.py` → `handle_add_contact()`, `handle_show_contacts()`, and related functions |
+| HUD buttons         | `gui/main_window.py` → **CONTACTS** and **DataBase**                                            |
 
 ### How it works
 
@@ -146,14 +146,14 @@ You can add, display, search, update, and delete contacts. The same operations a
 3. `ensure_contacts_table()` creates the `contacts` table if needed.
 4. Contact functions then run SQL through `cursor.execute()`.
 
-| Operation | Main function | SQL used |
-| --- | --- | --- |
-| Add | `add_contact()` | `INSERT INTO contacts ... VALUES (%s, %s, %s, %s)` |
-| Display all | `get_all_contacts()` | `SELECT ... FROM contacts` |
-| Count | `get_contact_count()` | `SELECT COUNT(*) FROM contacts` |
-| Search | `search_contacts()` | `SELECT ... WHERE NAME LIKE %s OR SURNAME LIKE %s OR MOBILE_NUMBER LIKE %s` |
-| Update | `update_contact()` | `UPDATE contacts SET ... WHERE CONTACT_ID = %s` |
-| Delete | `delete_contact()` | `DELETE FROM contacts WHERE CONTACT_ID = %s` |
+| Operation   | Main function         | SQL used                                                                    |
+| ----------- | --------------------- | --------------------------------------------------------------------------- |
+| Add         | `add_contact()`       | `INSERT INTO contacts ... VALUES (%s, %s, %s, %s)`                          |
+| Display all | `get_all_contacts()`  | `SELECT ... FROM contacts`                                                  |
+| Count       | `get_contact_count()` | `SELECT COUNT(*) FROM contacts`                                             |
+| Search      | `search_contacts()`   | `SELECT ... WHERE NAME LIKE %s OR SURNAME LIKE %s OR MOBILE_NUMBER LIKE %s` |
+| Update      | `update_contact()`    | `UPDATE contacts SET ... WHERE CONTACT_ID = %s`                             |
+| Delete      | `delete_contact()`    | `DELETE FROM contacts WHERE CONTACT_ID = %s`                                |
 
 Before insert or update, `validate_contact()` checks that the name, surname, and mobile number are present and that the mobile number contains 10 to 15 digits. Duplicate mobile numbers are rejected.
 
@@ -176,7 +176,7 @@ The original table stored:
 NAME, SURNAME, MOBILE_NUMBER, bio
 ```
 
-JARVIS 2.0 adds:
+JAARVIS 2.0 adds:
 
 ```sql
 CONTACT_ID INT AUTO_INCREMENT PRIMARY KEY
@@ -203,13 +203,13 @@ You can create a note, view all notes, search by title or keyword, and delete a 
 
 ### Where it is implemented
 
-| Part | File |
-| --- | --- |
-| Notes logic | `modules/notes.py` |
-| Storage file | `data/notes.csv` |
-| Notes window | `gui/dialogs.py` → `NotesDialog` |
+| Part           | File                                                                                                                   |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| Notes logic    | `modules/notes.py`                                                                                                     |
+| Storage file   | `data/notes.csv`                                                                                                       |
+| Notes window   | `gui/dialogs.py` → `NotesDialog`                                                                                       |
 | Voice handling | `modules/commands.py` → `handle_create_note()`, `handle_show_notes()`, `handle_search_notes()`, `handle_delete_note()` |
-| HUD button | `gui/main_window.py` → **NOTES** |
+| HUD button     | `gui/main_window.py` → **NOTES**                                                                                       |
 
 ### How it works
 
@@ -222,12 +222,12 @@ Each note stores four values:
 
 `create_notes_file_if_missing()` creates `data/notes.csv` with a header if the file does not exist.
 
-| Operation | Function | File mode |
-| --- | --- | --- |
-| Read all notes | `read_all_notes()` | `r` with `csv.reader()` |
-| Create a note | `create_note()` | `a` with `csv.writer()` |
-| Search notes | `search_notes()` | Reads all rows, then checks title and content with `in` and `lower()` |
-| Delete a note | `delete_note()` | Rewrites the file in `w` mode without the selected note |
+| Operation      | Function           | File mode                                                             |
+| -------------- | ------------------ | --------------------------------------------------------------------- |
+| Read all notes | `read_all_notes()` | `r` with `csv.reader()`                                               |
+| Create a note  | `create_note()`    | `a` with `csv.writer()`                                               |
+| Search notes   | `search_notes()`   | Reads all rows, then checks title and content with `in` and `lower()` |
+| Delete a note  | `delete_note()`    | Rewrites the file in `w` mode without the selected note               |
 
 The next note ID is found by reading existing IDs and adding 1 to the highest value.
 
@@ -246,17 +246,17 @@ Voice commands such as “Create a note” open the notes window so the title an
 
 ### What it does
 
-JARVIS automatically records important actions in a CSV file. You do not have to start logging yourself.
+JAARVIS automatically records important actions in a CSV file. You do not have to start logging yourself.
 
 ### Where it is implemented
 
-| Part | File |
-| --- | --- |
-| Logging functions | `modules/activity_log.py` |
-| Storage file | `data/activity_log.csv` |
-| Log window | `gui/dialogs.py` → `ActivityLogDialog` |
-| Voice handling | `modules/commands.py` → `handle_activity_log()` |
-| HUD buttons | **ACTIVITY LOG** and **Entry Log Time** |
+| Part              | File                                            |
+| ----------------- | ----------------------------------------------- |
+| Logging functions | `modules/activity_log.py`                       |
+| Storage file      | `data/activity_log.csv`                         |
+| Log window        | `gui/dialogs.py` → `ActivityLogDialog`          |
+| Voice handling    | `modules/commands.py` → `handle_activity_log()` |
+| HUD buttons       | **ACTIVITY LOG** and **Entry Log Time**         |
 
 ### How it works
 
@@ -304,7 +304,7 @@ The GUI can show the latest 10 records or the complete log. Saying “Show activ
 
 ### What it does
 
-JARVIS displays basic information about the computer:
+JAARVIS displays basic information about the computer:
 
 - Host name
 - Operating system name
@@ -315,12 +315,12 @@ JARVIS displays basic information about the computer:
 
 ### Where it is implemented
 
-| Part | File |
-| --- | --- |
-| Collection functions | `modules/system_info.py` |
-| Display window | `gui/dialogs.py` → `SystemInfoDialog` |
-| Voice handling | `modules/commands.py` → `handle_system_information()` |
-| HUD buttons | **SYSTEM INFO** and **Temperature** |
+| Part                 | File                                                  |
+| -------------------- | ----------------------------------------------------- |
+| Collection functions | `modules/system_info.py`                              |
+| Display window       | `gui/dialogs.py` → `SystemInfoDialog`                 |
+| Voice handling       | `modules/commands.py` → `handle_system_information()` |
+| HUD buttons          | **SYSTEM INFO** and **Temperature**                   |
 
 ### How it works
 
@@ -333,7 +333,7 @@ JARVIS displays basic information about the computer:
 - `platform.machine()`
 - `platform.python_version()`
 
-The result is stored in a dictionary. `format_system_information()` converts that dictionary into readable text for the GUI. `get_short_system_summary()` returns a short sentence that JARVIS can speak.
+The result is stored in a dictionary. `format_system_information()` converts that dictionary into readable text for the GUI. `get_short_system_summary()` returns a short sentence that JAARVIS can speak.
 
 Saying “Show system information” opens the window and speaks the short summary.
 
@@ -350,16 +350,16 @@ Saying “Show system information” opens the window and speaks the short summa
 
 ### What it does
 
-When you say “Help”, “What can you do?”, or “Show available commands”, JARVIS speaks a short introduction and shows the full command list in the GUI.
+When you say “Help”, “What can you do?”, or “Show available commands”, JAARVIS speaks a short introduction and shows the full command list in the GUI.
 
 ### Where it is implemented
 
-| Part | File |
-| --- | --- |
-| Command list and help text | `modules/help.py` |
-| Help window | `gui/dialogs.py` → `HelpDialog` |
-| Voice handling | `modules/commands.py` → `handle_help()` |
-| HUD buttons | **HELP** and **JARVIS** |
+| Part                       | File                                    |
+| -------------------------- | --------------------------------------- |
+| Command list and help text | `modules/help.py`                       |
+| Help window                | `gui/dialogs.py` → `HelpDialog`         |
+| Voice handling             | `modules/commands.py` → `handle_help()` |
+| HUD buttons                | **HELP** and **JAARVIS**                |
 
 ### How it works
 
@@ -390,18 +390,18 @@ The categories are:
 
 The original HUD was kept. New controls were added around it.
 
-| Control | What it opens |
-| --- | --- |
-| **CONTACTS** | Contact management window |
-| **NOTES** | Notes manager |
-| **ACTIVITY LOG** | Activity log window |
-| **SYSTEM INFO** | System information window |
-| **HELP** | Command list |
-| **DataBase** | Contact management window |
-| **JARVIS** | Help window |
-| **Entry Log Time** | Activity log window |
-| **Temperature** | System information window |
-| **Features** menu | Same five new windows |
+| Control            | What it opens             |
+| ------------------ | ------------------------- |
+| **CONTACTS**       | Contact management window |
+| **NOTES**          | Notes manager             |
+| **ACTIVITY LOG**   | Activity log window       |
+| **SYSTEM INFO**    | System information window |
+| **HELP**           | Command list              |
+| **DataBase**       | Contact management window |
+| **JAARVIS**        | Help window               |
+| **Entry Log Time** | Activity log window       |
+| **Temperature**    | System information window |
+| **Features** menu  | Same five new windows     |
 
 `gui/dialogs.py` contains the new windows. They use ordinary PyQt5 widgets such as `QDialog`, `QLineEdit`, `QTableWidget`, and `QPushButton`.
 
@@ -425,22 +425,22 @@ Microphone
 
 Examples:
 
-| Spoken command | Function called | Result |
-| --- | --- | --- |
-| Add a contact | `handle_add_contact()` | Opens the contact form |
-| Show all contacts | `handle_show_contacts()` | Loads contacts and opens the contact window |
-| Search contact | `handle_search_contact()` | Opens contact search |
-| Update contact | `handle_update_contact()` | Opens the contact window for editing |
-| Delete contact | `handle_delete_contact()` | Opens the contact window for confirmed deletion |
-| Create a note | `handle_create_note()` | Opens the notes form |
-| Show my notes | `handle_show_notes()` | Displays saved notes |
-| Search my notes | `handle_search_notes()` | Opens note search |
-| Delete a note | `handle_delete_note()` | Opens the notes window for confirmed deletion |
-| Show activity log | `handle_activity_log()` | Opens the activity log |
-| Show system information | `handle_system_information()` | Shows computer details and speaks a short summary |
-| Help | `handle_help()` | Speaks a short introduction and shows the full command list |
+| Spoken command          | Function called               | Result                                                      |
+| ----------------------- | ----------------------------- | ----------------------------------------------------------- |
+| Add a contact           | `handle_add_contact()`        | Opens the contact form                                      |
+| Show all contacts       | `handle_show_contacts()`      | Loads contacts and opens the contact window                 |
+| Search contact          | `handle_search_contact()`     | Opens contact search                                        |
+| Update contact          | `handle_update_contact()`     | Opens the contact window for editing                        |
+| Delete contact          | `handle_delete_contact()`     | Opens the contact window for confirmed deletion             |
+| Create a note           | `handle_create_note()`        | Opens the notes form                                        |
+| Show my notes           | `handle_show_notes()`         | Displays saved notes                                        |
+| Search my notes         | `handle_search_notes()`       | Opens note search                                           |
+| Delete a note           | `handle_delete_note()`        | Opens the notes window for confirmed deletion               |
+| Show activity log       | `handle_activity_log()`       | Opens the activity log                                      |
+| Show system information | `handle_system_information()` | Shows computer details and speaks a short summary           |
+| Help                    | `handle_help()`               | Speaks a short introduction and shows the full command list |
 
-If speech is not recognised, `takeCommand()` still returns `"none"` and JARVIS listens again.
+If speech is not recognised, `takeCommand()` still returns `"none"` and JAARVIS listens again.
 
 ---
 
@@ -472,7 +472,7 @@ Connects the voice thread to the GUI without putting window code inside the comm
 
 A short way to describe the change:
 
-> Earlier, JARVIS was stored in three files and could only insert a contact. Now the project is modular. The GUI is in `gui/`, the features are in `modules/`, and MySQL connection code is in `database/`. Contacts use SQL CRUD operations, notes and the activity log use CSV files, system information uses built-in Python modules, and help uses one central command list. Voice commands and HUD buttons both call the same feature functions.
+> Earlier, JAARVIS was stored in three files and could only insert a contact. Now the project is modular. The GUI is in `gui/`, the features are in `modules/`, and MySQL connection code is in `database/`. Contacts use SQL CRUD operations, notes and the activity log use CSV files, system information uses built-in Python modules, and help uses one central command list. Voice commands and HUD buttons both call the same feature functions.
 
 Useful files to open during explanation:
 
@@ -488,9 +488,9 @@ Useful files to open during explanation:
 
 ## 14. Related documents
 
-| File | Purpose |
-| --- | --- |
-| `README.md` | Installation, MySQL setup, and how to run the program |
-| `documentation/project_documentation.md` | Short project overview |
-| `documentation/viva_guide.md` | Function-by-function viva notes |
-| `documentation/changes_and_implementation.md` | This file |
+| File                                          | Purpose                                               |
+| --------------------------------------------- | ----------------------------------------------------- |
+| `README.md`                                   | Installation, MySQL setup, and how to run the program |
+| `documentation/project_documentation.md`      | Short project overview                                |
+| `documentation/viva_guide.md`                 | Function-by-function viva notes                       |
+| `documentation/changes_and_implementation.md` | This file                                             |
